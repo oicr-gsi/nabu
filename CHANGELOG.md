@@ -6,6 +6,10 @@ and this project attempts to adhere to Semantic Versioning.
 
 ## UNRELEASED
 
+### Changed
+
+* Replace deprecated `prom-client` with `@prometheus-io/client` (requires Node.js 22, 24 or 26+). `/metrics` now also reports `nodejs_eventloop_utilization_histogram` and `nodejs_eventloop_utilization_summary`.
+
 ## 3.13.2 [2026-09-28]
 
 ### Fixed
