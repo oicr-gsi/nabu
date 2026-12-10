@@ -1,6 +1,6 @@
 'use strict';
 
-const prometheus = require('prom-client');
+const prometheus = require('@prometheus-io/client');
 
 // Prometheus monitoring
 prometheus.collectDefaultMetrics();
