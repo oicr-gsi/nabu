@@ -10,6 +10,10 @@ and this project attempts to adhere to Semantic Versioning.
 
 * Replace deprecated `prom-client` with `@prometheus-io/client` (requires Node.js 22, 24 or 26+). `/metrics` now also reports `nodejs_eventloop_utilization_histogram` and `nodejs_eventloop_utilization_summary`.
 
+### Fixed
+
+* `nabu_case_archive_stop_processing` and `nabu_project_archive_stop_processing` gauges no longer keep reporting when a case has been deleted via SQL and recreated
+
 ## 3.13.2 [2026-09-28]
 
 ### Fixed
