@@ -233,6 +233,8 @@ const addCaseArchive = async (req, res, next) => {
     );
     if (existingCases == null || !existingCases.length) {
       await upsert(req.body, true);
+      // remove this case archive from the gauge if the case archive is being created anew (may have previously been deleted via SQL)
+      caseArchiveStopProcessing.remove({caseIdentifier: caseIdentifier});
       res.status(201).end();
     } else {
       for (let existingCase of existingCases) {

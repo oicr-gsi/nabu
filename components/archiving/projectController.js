@@ -227,6 +227,8 @@ const addProjectArchive = async (req, res, next) => {
     );
     if (existingProjects == null || !existingProjects.length) {
       await upsert(req.body, true);
+      // remove this project archive from the gauge if the project archive is being created anew (may have previously been deleted via SQL)
+      projectArchiveStopProcessing.remove({projectIdentifier: projectIdentifier});
       res.status(201).end();
     } else {
       for (let existingProject of existingProjects) {
